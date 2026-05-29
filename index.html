@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DCL Check-In Checklist</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0a1628;
+    --navy-mid: #112240;
+    --navy-light: #1a3358;
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --gold-pale: #f5e9c8;
+    --white: #faf8f4;
+    --text: #e8e4dc;
+    --text-muted: #8a9bb5;
+    --teal: #2dd4bf;
+    --teal-dim: rgba(45,212,191,0.15);
+    --border: rgba(201,168,76,0.2);
+    --card-bg: rgba(17,34,64,0.7);
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background-color: var(--navy);
+    color: var(--text);
+    min-height: 100vh;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -10%, rgba(201,168,76,0.12) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 30% at 90% 80%, rgba(45,212,191,0.06) 0%, transparent 50%),
+      url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c9a84c' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  .wave-top {
+    width: 100%;
+    overflow: hidden;
+    line-height: 0;
+    margin-bottom: -2px;
+  }
+
+  header {
+    text-align: center;
+    padding: 4rem 2rem 3rem;
+    position: relative;
+  }
+
+  .anchor-icon {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    display: block;
+    opacity: 0.7;
+  }
+
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 600;
+    color: var(--gold-light);
+    letter-spacing: 0.02em;
+    line-height: 1.2;
+    margin-bottom: 0.5rem;
+  }
+
+  header p {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    font-weight: 300;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .gold-line {
+    width: 60px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 1.5rem auto;
+  }
+
+  .container {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 0 1.5rem 4rem;
+  }
+
+  .progress-wrap {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 2rem;
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .progress-numbers {
+    flex-shrink: 0;
+  }
+
+  .progress-numbers .big { font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--gold-light); line-height: 1; }
+  .progress-numbers .small { font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.08em; }
+
+  .progress-bar-wrap { flex: 1; }
+  .progress-label { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 6px; display: flex; justify-content: space-between; }
+  .progress-track { height: 6px; background: rgba(255,255,255,0.08); border-radius: 99px; overflow: hidden; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, var(--gold), var(--teal)); border-radius: 99px; transition: width 0.4s cubic-bezier(0.4,0,0.2,1); width: 0%; }
+
+  .reset-btn {
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.75rem;
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    transition: border-color 0.2s, color 0.2s;
+    flex-shrink: 0;
+  }
+  .reset-btn:hover { border-color: var(--gold); color: var(--gold-light); }
+
+  .section { margin-bottom: 1.25rem; }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 1rem 1.25rem;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+    backdrop-filter: blur(8px);
+    user-select: none;
+  }
+  .section-header:hover { border-color: rgba(201,168,76,0.4); background: rgba(17,34,64,0.9); }
+  .section-header.open { border-radius: 12px 12px 0 0; border-bottom-color: transparent; }
+
+  .section-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    background: rgba(201,168,76,0.12);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+
+  .section-title { flex: 1; font-size: 0.95rem; font-weight: 500; color: var(--text); }
+  .section-count { font-size: 0.78rem; color: var(--text-muted); font-weight: 300; }
+
+  .chevron {
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    transition: transform 0.25s;
+  }
+  .section-header.open .chevron { transform: rotate(180deg); }
+
+  .items {
+    display: none;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-top: none;
+    border-radius: 0 0 12px 12px;
+    backdrop-filter: blur(8px);
+    overflow: hidden;
+  }
+  .items.open { display: block; }
+
+  .item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 0.85rem 1.25rem;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .item:last-child { border-bottom: none; }
+  .item:hover { background: rgba(255,255,255,0.03); }
+
+  .checkbox {
+    width: 18px;
+    height: 18px;
+    border: 1.5px solid rgba(201,168,76,0.4);
+    border-radius: 4px;
+    flex-shrink: 0;
+    margin-top: 1px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s, border-color 0.2s;
+    background: transparent;
+  }
+  .checkbox.checked { background: var(--gold); border-color: var(--gold); }
+  .checkbox.checked::after {
+    content: '';
+    width: 10px;
+    height: 6px;
+    border-left: 2px solid var(--navy);
+    border-bottom: 2px solid var(--navy);
+    transform: rotate(-45deg) translateY(-1px);
+    display: block;
+  }
+
+  .item-text { flex: 1; }
+  .item-label {
+    font-size: 0.9rem;
+    color: var(--text);
+    line-height: 1.5;
+    transition: color 0.2s;
+  }
+  .item.checked .item-label { color: var(--text-muted); text-decoration: line-through; }
+  .item-note {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    font-weight: 300;
+    margin-top: 2px;
+    line-height: 1.4;
+  }
+
+  .tips-box {
+    background: var(--teal-dim);
+    border: 1px solid rgba(45,212,191,0.25);
+    border-radius: 12px;
+    padding: 1.25rem 1.5rem;
+    margin-top: 2rem;
+  }
+  .tips-box h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    color: var(--teal);
+    margin-bottom: 0.75rem;
+  }
+  .tips-box ul { list-style: none; }
+  .tips-box li {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    padding: 4px 0;
+    padding-left: 1.1rem;
+    position: relative;
+    line-height: 1.5;
+  }
+  .tips-box li::before { content: '›'; position: absolute; left: 0; color: var(--teal); }
+
+  footer {
+    text-align: center;
+    padding: 2rem;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    opacity: 0.6;
+    letter-spacing: 0.04em;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <span class="anchor-icon">⚓</span>
+  <h1>Disney Cruise Line<br>Online Check-In</h1>
+  <p>Your step-by-step boarding checklist</p>
+  <div class="gold-line"></div>
+</header>
+
+<div class="container">
+
+  <div class="progress-wrap">
+    <div class="progress-numbers">
+      <div class="big" id="done-count">0</div>
+      <div class="small">completed</div>
+    </div>
+    <div class="progress-bar-wrap">
+      <div class="progress-label">
+        <span id="prog-label">0 of 0 items</span>
+        <span id="pct-label">0%</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+    </div>
+    <button class="reset-btn" onclick="resetAll()">Reset</button>
+  </div>
+
+  <div id="checklist"></div>
+
+  <div class="tips-box">
+    <h3>⚓ Key reminders</h3>
+    <ul>
+      <li>Check-in opens at midnight EST — have both phone and computer ready, use whichever loads faster</li>
+      <li>Photos must be JPG or PNG — PDFs are not accepted</li>
+      <li>Take security photos in advance; don't wrangle everyone at midnight</li>
+      <li>Using DCL transport? Your Port Arrival Time is irrelevant — it's whenever the bus drops you off</li>
+      <li>First-timers wanting Royal Gathering: split up — one person books RG, one does check-in simultaneously</li>
+      <li>Multiple rooms? Each room's check-in window is based on the highest-status cruiser in that room</li>
+      <li>Print or save your Port Arrival Form QR codes well before sailing day</li>
+    </ul>
+  </div>
+
+</div>
+
+<footer>Prepared for your Disney Cruise Line sailing ⚓</footer>
+
+<script>
+const sections = [
+  {
+    title: "Before midnight — gather your documents",
+    icon: "📋",
+    items: [
+      { text: "Full legal name for every guest (first + last)", note: "" },
+      { text: "Date of birth for every guest", note: "Enter month first — DCL uses MM/DD/YYYY" },
+      { text: "Home address for everyone", note: "You can tick a box to copy it to all guests" },
+      { text: "Emergency contact name + phone number", note: "Must be someone not traveling with you" },
+      { text: "Passport photo page saved as JPG or PNG", note: "PDFs are not accepted for any photos" },
+      { text: "If no passport: govt-issued photo ID + original birth certificate", note: "" },
+      { text: "Security photo for each guest ready to upload", note: "Head & shoulders, face forward, no hat/glasses, plain background" },
+      { text: "Credit card or gift card info for onboard account", note: "Disney Rewards Visa gets 10% off in shops" },
+      { text: "Flight details (if flying to port)", note: "Tip: you can skip this and add it after securing your Port Arrival Time" },
+    ]
+  },
+  {
+    title: "At midnight — complete online check-in",
+    icon: "🌊",
+    items: [
+      { text: "Log in at disneycruise.com → Already Booked → My Reservations", note: "Have phone and computer ready — use whichever loads faster" },
+      { text: "Enter guest info for everyone in your stateroom", note: "" },
+      { text: "Upload citizenship / ID documents", note: "" },
+      { text: "Upload security photo for each guest", note: "Will show 'pending approval' — that's completely normal" },
+      { text: "Set up onboard account payment method", note: "Choose cash to move faster and add a card later if needed" },
+      { text: "Enter travel plans (or skip and return later)", note: "" },
+      { text: "Select your Port Arrival Time (PAT)", note: "Earlier = better boarding group. PAT is NOT your boarding time" },
+      { text: "Virtually sign the cruise contract", note: "Save or email it to yourself" },
+      { text: "Print Port Arrival Form or save QR codes to your phone", note: "Do NOT leave this for the day of the cruise" },
+    ]
+  },
+  {
+    title: "Traveling with kids ages 3–10",
+    icon: "🏰",
+    items: [
+      { text: "Register children for Oceaneers Club / Lab", note: "Can be completed after check-in if needed" },
+      { text: "Set a password for their pick-up from Club/Lab", note: "" },
+      { text: "List who has permission to pick them up", note: "" },
+    ]
+  },
+  {
+    title: "Special situations",
+    icon: "⭐",
+    items: [
+      { text: "Using DCL transportation? No need to stress about PAT", note: "Your PAT is whenever the bus drops you off — the shown time is grayed out and irrelevant" },
+      { text: "Multiple staterooms? Each room checks in separately", note: "Status is based on the highest Castaway Club level in each individual room" },
+      { text: "First-timer wanting Royal Gathering (princess meet & greet)?", note: "Opens same day as check-in and sells out in seconds — split tasks with a travel companion" },
+      { text: "Paying with Disney gift cards? Select 'cash' as payment", note: "Apply gift cards at guest services onboard or pre-purchase onboard credit before sailing" },
+    ]
+  }
+];
+
+let checks = {};
+
+function save() { try { localStorage.setItem('dcl_checkin', JSON.stringify(checks)); } catch(e) {} }
+function load() { try { const d = localStorage.getItem('dcl_checkin'); if(d) checks = JSON.parse(d); } catch(e) {} }
+
+function resetAll() {
+  if(!confirm('Reset all checkboxes?')) return;
+  checks = {};
+  document.querySelectorAll('.checkbox').forEach(el => el.classList.remove('checked'));
+  document.querySelectorAll('.item').forEach(el => el.classList.remove('checked'));
+  updateProgress();
+  save();
+}
+
+function updateProgress() {
+  let total = 0, done = 0;
+  sections.forEach((s, si) => {
+    let sd = 0;
+    s.items.forEach((_, ii) => { total++; if(checks[si+'-'+ii]) { done++; sd++; } });
+    const el = document.getElementById('cnt-'+si);
+    if(el) el.textContent = sd+'/'+s.items.length;
+  });
+  const pct = total ? Math.round(done/total*100) : 0;
+  document.getElementById('progress-fill').style.width = pct+'%';
+  document.getElementById('done-count').textContent = done;
+  document.getElementById('prog-label').textContent = done+' of '+total+' items';
+  document.getElementById('pct-label').textContent = pct+'%';
+}
+
+function toggleSection(si) {
+  const items = document.getElementById('items-'+si);
+  const hdr = document.getElementById('hdr-'+si);
+  const open = items.classList.toggle('open');
+  hdr.classList.toggle('open', open);
+}
+
+function toggleItem(si, ii) {
+  const key = si+'-'+ii;
+  checks[key] = !checks[key];
+  const item = document.getElementById('item-'+si+'-'+ii);
+  const box = document.getElementById('box-'+si+'-'+ii);
+  item.classList.toggle('checked', checks[key]);
+  box.classList.toggle('checked', checks[key]);
+  updateProgress();
+  save();
+}
+
+function build() {
+  load();
+  const c = document.getElementById('checklist');
+  sections.forEach((sec, si) => {
+    const div = document.createElement('div');
+    div.className = 'section';
+    div.innerHTML = `
+      <div class="section-header${si===0?' open':''}" id="hdr-${si}" onclick="toggleSection(${si})">
+        <div class="section-icon">${sec.icon}</div>
+        <div class="section-title">${sec.title}</div>
+        <div class="section-count" id="cnt-${si}">0/${sec.items.length}</div>
+        <div class="chevron">▼</div>
+      </div>
+      <div class="items${si===0?' open':''}" id="items-${si}">
+        ${sec.items.map((item, ii) => `
+          <div class="item${checks[si+'-'+ii]?' checked':''}" id="item-${si}-${ii}" onclick="toggleItem(${si},${ii})">
+            <div class="checkbox${checks[si+'-'+ii]?' checked':''}" id="box-${si}-${ii}"></div>
+            <div class="item-text">
+              <div class="item-label">${item.text}</div>
+              ${item.note ? `<div class="item-note">${item.note}</div>` : ''}
+            </div>
+          </div>`).join('')}
+      </div>`;
+    c.appendChild(div);
+  });
+  updateProgress();
+}
+
+build();
+</script>
+</body>
+</html>
